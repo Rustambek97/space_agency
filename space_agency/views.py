@@ -27,3 +27,12 @@ class BookingViewSet(viewsets.ModelViewSet):
     def perform_create(self, serializer):
         # Buyurtma yaratilayotganda, uni yuborgan foydalanuvchini avtomatik biriktiramiz
         serializer.save(user=self.request.user)
+
+from rest_framework import generics
+from django.contrib.auth.models import User
+from .serializers import RegisterSerializer
+
+class RegisterView(generics.CreateAPIView):
+    queryset = User.objects.all()
+    permission_classes = [permissions.AllowAny] # Hamma ro'yxatdan o'ta oladi
+    serializer_class = RegisterSerializer
